@@ -5,7 +5,7 @@
 load "new_models.m";
 N := 145; 
 ell := 3;
-load common.m;
+load "common.m";
 load "sieve.m";
 
 print "mu of the 4 rational cusps:", cusp_mu;
