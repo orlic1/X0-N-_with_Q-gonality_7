@@ -1,4 +1,4 @@
-// the computation behind the Mordell-Weil sieve for N = 145 and N = 163. This is a script fragment: load it after assigning N and ell (and optionally PlainRR := true).  It is shared by 145_5_mu_sieve_F3.m and 163_4_mu_sieve_F3.m, which contain the actual arguments.
+// the computation behind the Mordell-Weil sieve for N = 145 and N = 163. This is a script fragment: load it after assigning N and ell (and optionally PlainRR := true).  It is shared by 145_3_mu_sieve_F3.m and 163_3_mu_sieve_F3.m, which contain the actual arguments.
 // What it does.  Let X be the reduction of X_0(N) mod ell, w = w_N and P0 = the reduction of a fixed rational cusp.  Every degree-7 divisor class with h^0 >= 2 contains a divisor P0 + E with E >= 0 of degree 6.  The script runs through all effective F_ell-divisors E of degree 6, finds those with h^0(P0 + E) >= 2 and records  mu(P0 + E) = (P0 + E) - w(P0 + E)   in Pic^0(X)(F_ell) (the "undoubled" mu, not 2*mu).
 // Output (global variables):
 //   X, w, CP      the curve over F_ell, the Fricke involution, the cusp places
@@ -22,7 +22,7 @@ ee := [LCM([Denominator(c) : c in Coefficients(f)])*f : f in DefiningEquations(X
 
 // ---------------------------------------------------------------------------------
 // 1. The curve over F_ell.
-// Speed-up only: change coordinates so that a known degree-8 function becomes x_1/x_g. Then the function field Magma builds is an extension of degree <= 8 of F_ell(x), which makes Places / RiemannRochSpace / ClassGroup much faster.  The degree-8 function comes from the genus-6 quotient by ws[1] (for N = 163 this is the function of 163_1_upper_bound.m).
+// Speed-up only: change coordinates so that a known degree-8 function becomes x_1/x_g. Then the function field Magma builds is an extension of degree <= 8 of F_ell(x), which makes Places / RiemannRochSpace / ClassGroup much faster.  The degree-8 function comes from the genus-6 quotient by ws[1].
 u := [i : i in [1..g] | Matrix(ws[1])[i,i] eq 1];
 assert #u eq 6;
 jet := Matrix(Q, [[Coefficient(NB[i], h) : i in u] : h in [1..3]]);
@@ -143,3 +143,4 @@ procedure Walk(D, ids, remaining, first, ~blocks, ~muvals, ~count, ~hits)
 end procedure;
 Walk(DivisorGroup(X)!0, [], 6, 1, ~blocks, ~muvals, ~count, ~hits);
 printf "searched %o divisors P0 + E, found %o with h^0 >= 2", count, #hits;
+
